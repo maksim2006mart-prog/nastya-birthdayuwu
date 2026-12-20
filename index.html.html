@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ff6b9d">
+<title>С Днём рождения, Настя ❤</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --pink:#ff6b9d;--pink-soft:#ff96b4;--pink-light:#ffc8d8;
+    --purple:#8b5a9e;--dark:#2a1a2e;--cream:#fff5f8;--gold:#ffd700;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Georgia','Times New Roman',serif;
+    background:linear-gradient(160deg,#1a0a1e 0%,#3a1a3e 40%,#5a2a4e 70%,#7a3a5e 100%);
+    color:var(--cream);overflow-x:hidden;min-height:100vh;
+  }
+  .heart-float{position:fixed;pointer-events:none;z-index:1;opacity:0;animation:floatUp linear infinite}
+  @keyframes floatUp{
+    0%{transform:translateY(100vh) scale(.5) rotate(0);opacity:0}
+    10%{opacity:.7}90%{opacity:.7}
+    100%{transform:translateY(-10vh) scale(1.2) rotate(360deg);opacity:0}
+  }
+  .trail-heart{
+    position:fixed;pointer-events:none;z-index:9998;color:var(--pink);
+    animation:trailFade 1.1s ease-out forwards;
+    text-shadow:0 0 8px rgba(255,107,157,.9);
+  }
+  @keyframes trailFade{
+    0%{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-180%) scale(.2)}
+  }
+  .progress-bar{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(0,0,0,.4);z-index:1000}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#ff6b9d,#ffd700,#ff9666);box-shadow:0 0 12px rgba(255,107,157,.9);transition:width .15s}
+  .progress-label{
+    position:fixed;top:12px;left:50%;transform:translateX(-50%);
+    color:var(--pink-soft);font-size:11px;z-index:1000;
+    background:rgba(20,10,25,.85);padding:4px 12px;border-radius:10px;
+    border:1px solid rgba(255,150,180,.35);font-style:italic;pointer-events:none;
+  }
+  .love-counter{
+    position:fixed;top:55px;right:15px;z-index:1000;
+    background:rgba(20,10,25,.92);padding:10px 16px;border-radius:22px;
+    border:2px solid var(--pink);display:flex;align-items:center;gap:8px;
+    color:#fff;font-size:15px;font-weight:bold;
+    box-shadow:0 4px 20px rgba(255,107,157,.6);transition:transform .3s;
+  }
+  .love-counter.pulse{transform:scale(1.2)}
+  .love-counter .heart-icon{color:var(--pink);font-size:18px;animation:heartbeat 1.5s infinite}
+  .dots-nav{position:fixed;top:50%;right:10px;transform:translateY(-50%);z-index:999;display:flex;flex-direction:column;gap:10px}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,150,180,.3);border:1.5px solid rgba(255,150,180,.5);cursor:pointer;transition:all .3s;padding:0}
+  .dot.active{background:var(--pink);border-color:var(--pink);box-shadow:0 0 12px var(--pink);transform:scale(1.3)}
+  .dot:hover{background:rgba(255,150,180,.6)}
+  @media(max-width:600px){.dots-nav{right:6px;gap:8px}.dot{width:8px;height:8px}}
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;z-index:2}
+  .big-heart-svg{width:clamp(140px,32vw,220px);height:auto;cursor:pointer;transition:transform .2s;animation:heartbeat 1.5s ease-in-out infinite;margin-bottom:20px;filter:drop-shadow(0 0 30px rgba(255,107,157,.8))}
+  .big-heart-svg:active{transform:scale(.9)}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.15)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+  .hero h1{font-size:clamp(28px,7vw,48px);font-weight:normal;color:var(--pink-light);text-shadow:0 0 30px rgba(255,107,157,.6);margin-bottom:12px;line-height:1.3}
+  .hero .subtitle{font-size:clamp(16px,4vw,22px);color:var(--pink-soft);font-style:italic;margin-bottom:40px;opacity:.9}
+  .heart-hint{font-size:13px;color:var(--pink-soft);font-style:italic;margin-bottom:25px;opacity:.8}
+  .open-btn{
+    padding:16px 44px;font-size:clamp(16px,4vw,20px);font-family:inherit;
+    background:linear-gradient(135deg,var(--pink),#ff9666);color:#fff;
+    border:none;border-radius:50px;cursor:pointer;font-weight:bold;letter-spacing:1px;
+    box-shadow:0 8px 30px rgba(255,107,157,.6);transition:all .3s;animation:pulseBtn 2s infinite;
+  }
+  @keyframes pulseBtn{
+    0%,100%{box-shadow:0 8px 30px rgba(255,107,157,.6)}
+    50%{box-shadow:0 8px 45px rgba(255,107,157,.9),0 0 20px rgba(255,150,180,.5)}
+  }
+  .open-btn:active{transform:scale(.96)}
+  section{padding:70px 20px;max-width:900px;margin:0 auto;position:relative;z-index:2}
+  .section-title{text-align:center;font-size:clamp(24px,6vw,36px);color:var(--pink-light);margin-bottom:40px;font-weight:normal;position:relative;display:block}
+  .section-title::after{content:'❤';display:block;margin-top:12px;font-size:22px;color:var(--pink)}
+  .reveal{opacity:0;transform:translateY(50px) rotateX(-15deg) scale(.95);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:center top}
+  .reveal.visible{opacity:1;transform:translateY(0) rotateX(0) scale(1)}
+  .greeting-card{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,150,180,.3);border-radius:24px;padding:40px 30px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .greeting-card p{font-size:clamp(15px,3.8vw,19px);line-height:1.85;margin-bottom:16px;color:var(--cream);text-align:left}
+  .greeting-card p:first-of-type{text-align:center;font-size:clamp(17px,4.2vw,21px);color:var(--pink-light);font-style:italic;margin-bottom:24px}
+  .greeting-card .signature{text-align:right;font-style:italic;color:var(--pink-soft);margin-top:24px;font-size:clamp(15px,3.8vw,18px)}
+
+  /* Игра */
+  .game-section{text-align:center}
+  .game-hud{display:flex;justify-content:space-around;max-width:600px;margin:0 auto 15px;font-size:16px;color:var(--pink-light);font-weight:bold}
+  .game-hud span{color:var(--pink)}
+  .game-arena{
+    position:relative;max-width:600px;height:420px;margin:0 auto 20px;
+    background:rgba(20,10,25,.6);border:2px solid rgba(255,150,180,.35);
+    border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);cursor:crosshair;
+  }
+  .game-heart{position:absolute;font-size:34px;cursor:pointer;user-select:none;transition:transform .15s;filter:drop-shadow(0 0 10px rgba(255,107,157,.9));animation:gameHeartPulse 1.2s infinite}
+  @keyframes gameHeartPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  .game-heart:active{transform:scale(1.5);opacity:.5}
+  .game-btn{
+    padding:12px 32px;font-size:16px;font-family:inherit;
+    background:linear-gradient(135deg,var(--pink),#ff9666);color:#fff;
+    border:none;border-radius:25px;cursor:pointer;font-weight:bold;
+    transition:transform .2s;box-shadow:0 5px 20px rgba(255,107,157,.6);
+  }
+  .game-btn:active{transform:scale(.95)}
+  .game-msg{margin-top:20px;font-size:16px;color:var(--pink-soft);font-style:italic;min-height:1.5em}
+  .game-win{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,10,25,.92);border-radius:20px;font-size:20px;color:var(--pink-light);text-align:center;padding:20px}
+  .game-win .big-emoji{font-size:60px;margin-bottom:20px}
+  .game-win .reward{margin-top:14px;font-size:16px;color:var(--gold);font-weight:bold}
+
+  /* МАГАЗИН ПРИЯТНОСТЕЙ */
+  .shop-intro{text-align:center;color:var(--pink-soft);font-style:italic;font-size:clamp(14px,3.5vw,16px);margin-bottom:30px;line-height:1.6}
+  .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .shop-item{
+    position:relative;border-radius:18px;overflow:hidden;min-height:200px;
+    background:linear-gradient(135deg,rgba(255,107,157,.15),rgba(139,90,158,.15));
+    border:2px solid rgba(255,150,180,.35);box-shadow:0 10px 30px rgba(0,0,0,.4);
+    transition:transform .3s,box-shadow .3s;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;padding:24px 20px;
+  }
+  .shop-item:active{transform:scale(.97)}
+  .shop-item.unlocked{border-color:var(--gold);box-shadow:0 10px 30px rgba(255,215,0,.4)}
+  .shop-item .content-inner{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;transition:all .5s;width:100%;
+  }
+  .shop-item .content-emoji{font-size:44px;margin-bottom:14px;display:block;filter:drop-shadow(0 0 12px rgba(255,107,157,.8))}
+  .shop-item .content-text{
+    font-size:clamp(14px,3.3vw,16px);line-height:1.6;
+    color:var(--cream);font-style:italic;
+  }
+  .shop-item .locked-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(20,10,25,.75),rgba(20,10,25,.92));
+    backdrop-filter:blur(8px);transition:opacity .4s;z-index:2;
+    pointer-events:none;
+  }
+  .shop-item.unlocked .locked-overlay{opacity:0}
+  .shop-item .lock-icon{font-size:40px;margin-bottom:12px;filter:drop-shadow(0 0 10px rgba(255,107,157,.8))}
+  .shop-item .price-tag{
+    background:rgba(255,215,0,.15);border:1.5px solid var(--gold);
+    border-radius:20px;padding:6px 16px;color:var(--gold);font-weight:bold;font-size:14px;
+    display:flex;align-items:center;gap:5px;box-shadow:0 4px 15px rgba(255,215,0,.3);
+  }
+  .shop-item .price-tag .heart{color:#ff3666}
+  .shop-item .unlocked-badge{
+    position:absolute;top:10px;right:10px;
+    background:linear-gradient(135deg,var(--gold),#ffa500);
+    color:#fff;font-size:11px;font-weight:bold;
+    padding:4px 10px;border-radius:10px;
+    box-shadow:0 4px 15px rgba(255,215,0,.6);z-index:4;
+    opacity:0;transform:scale(.8);transition:all .4s;
+  }
+  .shop-item.unlocked .unlocked-badge{opacity:1;transform:scale(1)}
+  .shop-status{
+    text-align:center;margin-top:30px;font-size:15px;color:var(--pink-soft);
+    font-style:italic;padding:15px;background:rgba(255,255,255,.05);
+    border-radius:12px;max-width:540px;margin-left:auto;margin-right:auto;
+    line-height:1.6;
+  }
+
+  /* Остальные секции */
+  .love-reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .love-reason{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border:1px solid rgba(255,150,180,.3);border-radius:20px;padding:24px 20px;text-align:center;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+  .love-reason:active{transform:scale(.97);box-shadow:0 15px 40px rgba(255,107,157,.4)}
+  .love-reason .reason-num{font-size:12px;color:var(--pink-soft);font-style:italic;letter-spacing:1px;margin-bottom:8px;opacity:.7}
+  .love-reason .reason-emoji{font-size:38px;display:block;margin-bottom:12px}
+  .love-reason .reason-title{font-size:clamp(16px,3.8vw,19px);color:var(--pink-light);margin-bottom:10px;font-weight:normal}
+  .love-reason .reason-text{font-size:clamp(13px,3.2vw,15px);line-height:1.65;color:var(--cream);opacity:.9}
+  .love-reasons-footer{text-align:center;margin-top:30px;color:var(--pink-soft);font-style:italic;font-size:clamp(14px,3.5vw,16px);line-height:1.6}
+  .counter-card{background:linear-gradient(135deg,rgba(255,107,157,.2),rgba(139,90,158,.2));border:2px solid rgba(255,150,180,.4);border-radius:24px;padding:40px 30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .counter-label{font-size:clamp(15px,3.8vw,18px);color:var(--pink-soft);margin-bottom:20px;font-style:italic}
+  .counter-number{font-size:clamp(60px,16vw,110px);font-weight:bold;color:var(--pink-light);text-shadow:0 0 40px rgba(255,107,157,.9);line-height:1;margin-bottom:8px}
+  .counter-unit{font-size:clamp(18px,4.5vw,24px);color:var(--pink-soft);margin-bottom:20px}
+  .counter-subtext{font-size:clamp(14px,3.5vw,17px);color:var(--cream);opacity:.85;font-style:italic;max-width:500px;margin:0 auto;line-height:1.6}
+  .counter-small-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:500px;margin-left:auto;margin-right:auto}
+  .small-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,150,180,.25);border-radius:14px;padding:14px 8px;text-align:center}
+  .small-stat .num{font-size:clamp(20px,5vw,28px);color:var(--pink-light);font-weight:bold;display:block;margin-bottom:4px}
+  .small-stat .label{font-size:clamp(11px,2.8vw,13px);color:var(--pink-soft);font-style:italic}
+  .map-card{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border:1px solid rgba(255,150,180,.3);border-radius:24px;padding:30px 20px;box-shadow:0 20px 60px rgba(0,0,0,.4);text-align:center}
+  .map-svg{width:100%;max-width:500px;height:auto;margin:0 auto 20px;display:block;filter:drop-shadow(0 0 20px rgba(255,107,157,.4))}
+  .map-distance{font-size:clamp(20px,5vw,28px);color:var(--pink-light);margin-bottom:8px;font-weight:bold}
+  .map-cities{display:flex;justify-content:space-between;align-items:center;max-width:400px;margin:0 auto;font-size:clamp(14px,3.5vw,17px);color:var(--cream);font-style:italic}
+  .map-cities .city{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .map-cities .city-icon{font-size:24px}
+  .map-heart{font-size:22px;animation:heartbeat 1.5s infinite;color:var(--pink)}
+  .map-subtext{font-size:clamp(14px,3.5vw,17px);color:var(--pink-soft);font-style:italic;margin-top:20px;line-height:1.6}
+  .love-loop-svg{width:100%;max-width:300px;height:auto;margin:20px auto 0;display:block}
+  .timeline{position:relative;max-width:600px;margin:20px auto 0;padding-left:40px}
+  .timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--pink),transparent)}
+  .timeline-item{position:relative;margin-bottom:32px;text-align:left}
+  .timeline-item::before{content:'❤';position:absolute;left:-40px;top:0;width:28px;height:28px;background:var(--pink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;box-shadow:0 0 15px rgba(255,107,157,.7)}
+  .timeline-date{font-size:clamp(13px,3.2vw,15px);color:var(--pink-soft);font-style:italic;margin-bottom:6px}
+  .timeline-title{font-size:clamp(16px,4vw,19px);color:var(--pink-light);margin-bottom:6px;font-weight:normal}
+  .timeline-text{font-size:clamp(13px,3.2vw,15px);color:var(--cream);opacity:.85;line-height:1.6}
+  .wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .wish-card{background:rgba(255,255,255,.07);backdrop-filter:blur(10px);border:1px solid rgba(255,150,180,.3);border-radius:20px;padding:28px 24px;text-align:center;transition:transform .3s,box-shadow .3s}
+  .wish-card:active{transform:scale(.98);box-shadow:0 15px 40px rgba(255,107,157,.4)}
+  .wish-card .emoji{font-size:42px;display:block;margin-bottom:14px}
+  .wish-card h3{font-size:clamp(17px,4vw,20px);color:var(--pink-light);margin-bottom:10px;font-weight:normal}
+  .wish-card p{font-size:clamp(13px,3.2vw,15px);line-height:1.65;color:var(--cream);opacity:.9}
+  .finale{text-align:center;padding:80px 20px 100px}
+  .finale .cake{font-size:clamp(70px,18vw,110px);display:block;margin-bottom:20px;animation:bounce 2s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+  .finale h2{font-size:clamp(28px,7vw,44px);color:var(--pink-light);font-weight:normal;margin-bottom:20px;text-shadow:0 0 30px rgba(255,107,157,.7)}
+  .finale p{font-size:clamp(15px,3.8vw,19px);color:var(--pink-soft);font-style:italic;margin-bottom:20px;line-height:1.6;max-width:600px;margin-left:auto;margin-right:auto}
+  .finale p:last-of-type{margin-bottom:40px}
+  .again-btn{padding:14px 40px;font-size:16px;font-family:inherit;background:transparent;color:var(--pink-light);border:2px solid var(--pink);border-radius:50px;cursor:pointer;transition:all .3s}
+  .again-btn:hover,.again-btn:active{background:var(--pink);color:#fff}
+  .confetti{position:fixed;font-size:24px;pointer-events:none;z-index:9999;animation:confettiFall 3s linear forwards}
+  @keyframes confettiFall{0%{transform:translateY(-20vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+  .hidden-section{display:none}
+  .hidden-section.show{display:block;animation:fadeIn 1s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .secret{position:fixed;inset:0;z-index:9999;background:rgba(20,10,25,.97);display:none;align-items:center;justify-content:center;padding:30px;text-align:center;animation:fadeIn .5s}
+  .secret.show{display:flex}
+  .secret-content{max-width:500px;background:linear-gradient(135deg,rgba(255,107,157,.2),rgba(139,90,158,.2));border:2px solid var(--pink);border-radius:20px;padding:40px 30px;box-shadow:0 20px 60px rgba(255,107,157,.5)}
+  .secret-content h3{color:var(--pink-light);font-size:26px;margin-bottom:16px;font-weight:normal}
+  .secret-content p{color:var(--cream);font-size:16px;line-height:1.7;font-style:italic;margin-bottom:20px}
+  .secret-content .emoji-big{font-size:52px;display:block;margin-bottom:20px}
+  .secret-close{padding:10px 30px;background:var(--pink);color:#fff;border:none;border-radius:20px;cursor:pointer;font-family:inherit;font-size:14px}
+  @media(max-width:600px){
+    section{padding:50px 16px}
+    .greeting-card{padding:28px 20px}
+    .wish-card{padding:22px 18px}
+    .counter-card{padding:30px 18px}
+    .map-card{padding:24px 14px}
+    .timeline{padding-left:32px}
+    .timeline-item::before{left:-34px;width:24px;height:24px;font-size:12px}
+    .love-counter{font-size:13px;padding:6px 12px}
+    .game-arena{height:360px}
+    .game-heart{font-size:28px}
+    .love-reason{padding:20px 16px}
+    .shop-grid{grid-template-columns:1fr;gap:12px}
+    .shop-item{min-height:160px;padding:20px 16px}
+    .shop-item .content-emoji{font-size:36px}
+    .shop-item .lock-icon{font-size:34px}
+    .shop-item .price-tag{font-size:13px;padding:5px 12px}
+  }
+</style>
+</head>
+<body>
+
+<div id="heartsBg"></div>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-label" id="progressLabel">0% любви пройдено</div>
+<div class="love-counter" id="loveCounter">
+  <span class="heart-icon">❤</span>
+  <span id="loveValue">0</span>
+</div>
+<div class="dots-nav" id="dotsNav"></div>
+
+<div class="hero" id="hero">
+  <svg class="big-heart-svg" id="bigHeart" viewBox="0 0 200 180">
+    <defs>
+      <radialGradient id="heartFill" cx="35%" cy="35%" r="70%">
+        <stop offset="0%" stop-color="#ffc8d8"/>
+        <stop offset="50%" stop-color="#ff6b9d"/>
+        <stop offset="100%" stop-color="#ff3666"/>
+      </radialGradient>
+      <filter id="heartShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+        <feOffset dx="0" dy="6" result="offsetblur"/>
+        <feComponentTransfer><feFuncA type="linear" slope="0.6"/></feComponentTransfer>
+        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <path d="M100,170 C40,120 10,90 10,55 C10,25 35,10 60,15 C75,18 90,30 100,45 C110,30 125,18 140,15 C165,10 190,25 190,55 C190,90 160,120 100,170 Z" fill="url(#heartFill)" filter="url(#heartShadow)"/>
+    <ellipse cx="70" cy="55" rx="18" ry="12" fill="rgba(255,255,255,0.3)" transform="rotate(-30 70 55)"/>
+  </svg>
+  <h1>С Днём рождения,<br>Настя!</h1>
+  <div class="subtitle">этот сайт сделан специально для тебя</div>
+  <div class="heart-hint" id="heartHint">нажми на сердце 💗</div>
+  <button class="open-btn" id="openBtn">Открыть 💌</button>
+</div>
+
+<div id="content" class="hidden-section">
+
+  <!-- ПОЗДРАВЛЕНИЕ -->
+  <section class="reveal">
+    <h2 class="section-title">Моё поздравление</h2>
+    <div class="greeting-card">
+      <p>Настя, с днём рождения.</p>
+      <p>Я тебя очень люблю. Правда, по-настоящему. Ты для меня очень много значишь, и я хочу, чтобы ты это знала. Не всегда получается говорить это вслух, но это так.</p>
+      <p>Очень жду нашей встречи. Каждый день думаю о том, как это будет - увидеть тебя, обнять, просто посидеть рядом. Это то, чего я жду больше всего. И чем дольше ждём, тем сильнее будет момент, когда наконец увидимся.</p>
+      <p>И я надеюсь, что мы сможем пережить все трудности. Расстояние, недопонимания, всё остальное. Я верю, что у нас получится. Мы справимся, потому что это важно - и для меня, и для тебя.</p>
+      <p>Спасибо, что ты есть. Серьёзно. Без тебя было бы как-то пусто.</p>
+      <p>Будь счастлива. Это самое главное.</p>
+      <p class="signature">- твой Максим ❤</p>
+    </div>
+  </section>
+
+  <!-- ЗА ЧТО Я ТЕБЯ ЛЮБЛЮ -->
+  <section class="reveal">
+    <h2 class="section-title">За что я тебя люблю</h2>
+    <div class="love-reasons">
+      <div class="love-reason">
+        <div class="reason-num">причина №1</div>
+        <span class="reason-emoji">😊</span>
+        <div class="reason-title">За твою улыбку</div>
+        <div class="reason-text">Когда ты улыбаешься, у меня внутри что-то щёлкает. Не знаю, как это работает, но это работает. Всегда.</div>
+      </div>
+      <div class="love-reason">
+        <div class="reason-num">причина №2</div>
+        <span class="reason-emoji">🗣</span>
+        <div class="reason-title">За твой голос</div>
+        <div class="reason-text">Могу слушать тебя часами. Даже если ты рассказываешь что-то обычное. Мне просто нравится, как ты говоришь.</div>
+      </div>
+      <div class="love-reason">
+        <div class="reason-num">причина №3</div>
+        <span class="reason-emoji">💬</span>
+        <div class="reason-title">За твои сообщения</div>
+        <div class="reason-text">Твои сообщения - отдельный вид искусства. С эмодзи, со скобочками, с этими твоими «ахах» и «нууу». Я всё это обожаю.</div>
+      </div>
+      <div class="love-reason">
+        <div class="reason-num">причина №4</div>
+        <span class="reason-emoji">🌸</span>
+        <div class="reason-title">За то, какая ты</div>
+        <div class="reason-text">Ты настоящая. Не пытаешься казаться кем-то другим. И это самое ценное, что есть в людях, если честно.</div>
+      </div>
+      <div class="love-reason">
+        <div class="reason-num">причина №5</div>
+        <span class="reason-emoji">😂</span>
+        <div class="reason-title">За то, что с тобой весело</div>
+        <div class="reason-text">С тобой можно поржать над всякой ерундой. И это кайф. Не все умеют так, знаешь.</div>
+      </div>
+      <div class="love-reason">
+        <div class="reason-num">причина №6</div>
+        <span class="reason-emoji">🤝</span>
+        <div class="reason-title">За то, что ты рядом</div>
+        <div class="reason-text">Даже на расстоянии. Ты всё равно рядом. Это ощущается. И я это очень ценю.</div>
+      </div>
+      <div class="love-reason">
+        <div class="reason-num">причина №7</div>
+        <span class="reason-emoji">💪</span>
+        <div class="reason-title">За твой характер</div>
+        <div class="reason-text">Ты сильная. Может, не всегда это показываешь, но я вижу. И мне это очень нравится в тебе.</div>
+      </div>
+      <div class="love-reason">
+        <div class="reason-num">причина №8</div>
+        <span class="reason-emoji">❤️</span>
+        <div class="reason-title">Просто за то, что ты есть</div>
+        <div class="reason-text">Без всяких причин. Просто есть - и всё. Этого достаточно.</div>
+      </div>
+    </div>
+    <div class="love-reasons-footer">
+      Могу продолжать бесконечно, если честно.<br>
+      Но ты и так знаешь, что я к тебе чувствую.
+    </div>
+  </section>
+
+  <!-- ИГРА -->
+  <section class="reveal game-section">
+    <h2 class="section-title">Поймай сердечки!</h2>
+    <div class="game-hud">
+      <div>Поймано: <span id="gameScore">0</span></div>
+      <div>Время: <span id="gameTime">20</span>с</div>
+    </div>
+    <div class="game-arena" id="gameArena">
+      <div id="gameHint" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--pink-soft);font-style:italic;text-align:center;font-size:15px;pointer-events:none;">Нажми «Начать игру» 💗</div>
+    </div>
+    <button class="game-btn" id="gameStartBtn">Начать игру</button>
+    <div class="game-msg" id="gameMsg"></div>
+  </section>
+
+  <!-- МАГАЗИН ПРИЯТНОСТЕЙ -->
+  <section class="reveal">
+    <h2 class="section-title">Магазин приятностей</h2>
+    <p class="shop-intro">
+      Лови сердечки в игре выше - они копятся в копилке.<br>
+      Когда наберётся нужное количество, откроется новое тёплое слово для тебя!
+    </p>
+    <div class="shop-grid" id="shopGrid"></div>
+    <div class="shop-status" id="shopStatus"></div>
+  </section>
+
+  <!-- СЧЁТЧИК -->
+  <section class="reveal">
+    <h2 class="section-title">Мы вместе</h2>
+    <div class="counter-card">
+      <div class="counter-label">и это только начало...</div>
+      <div class="counter-number" id="daysCounter">0</div>
+      <div class="counter-unit">дней вместе</div>
+      <div class="counter-subtext">261 день - а кажется, что мы знакомы сто лет. И впереди ещё много чего, я уверен.</div>
+      <div class="counter-small-stats">
+        <div class="small-stat"><span class="num" id="hoursCounter">0</span><span class="label">часов</span></div>
+        <div class="small-stat"><span class="num" id="minutesCounter">0</span><span class="label">минут</span></div>
+        <div class="small-stat"><span class="num" id="heartbeatsCounter">0</span><span class="label">сердцебиений</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАРТА -->
+  <section class="reveal">
+    <h2 class="section-title">Между нами</h2>
+    <div class="map-card">
+      <svg class="map-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,107,157,0.15)"/>
+            <stop offset="100%" stop-color="rgba(139,90,158,0.15)"/>
+          </linearGradient>
+          <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ff6b9d"/>
+            <stop offset="50%" stop-color="#ffd700"/>
+            <stop offset="100%" stop-color="#ff9666"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect width="400" height="220" fill="url(#mapGrad)" rx="12"/>
+        <g fill="rgba(255,200,216,0.3)">
+          <circle cx="30" cy="30" r="1"/><circle cx="370" cy="40" r="1"/>
+          <circle cx="80" cy="190" r="1"/><circle cx="320" cy="180" r="1"/>
+          <circle cx="200" cy="20" r="1"/><circle cx="50" cy="120" r="1"/>
+          <circle cx="350" cy="120" r="1"/>
+        </g>
+        <path d="M 80 170 Q 200 60 320 80" stroke="url(#lineGrad)" stroke-width="3" fill="none" stroke-dasharray="8 6" filter="url(#glow)">
+          <animate attributeName="stroke-dashoffset" from="0" to="-28" dur="2s" repeatCount="indefinite"/>
+        </path>
+        <g>
+          <circle cx="80" cy="170" r="10" fill="#ff6b9d" opacity="0.3">
+            <animate attributeName="r" from="10" to="20" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="80" cy="170" r="7" fill="#ff6b9d" stroke="white" stroke-width="2"/>
+          <text x="80" y="198" text-anchor="middle" fill="#ffc8d8" font-size="14" font-family="Georgia,serif" font-style="italic">Арзамас</text>
+          <text x="80" y="215" text-anchor="middle" fill="#ff96b4" font-size="18">👦</text>
+        </g>
+        <g>
+          <circle cx="320" cy="80" r="10" fill="#ff9666" opacity="0.3">
+            <animate attributeName="r" from="10" to="20" dur="2s" repeatCount="indefinite" begin="1s"/>
+            <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite" begin="1s"/>
+          </circle>
+          <circle cx="320" cy="80" r="7" fill="#ff9666" stroke="white" stroke-width="2"/>
+          <text x="320" y="108" text-anchor="middle" fill="#ffc8d8" font-size="14" font-family="Georgia,serif" font-style="italic">Екатеринбург</text>
+          <text x="320" y="60" text-anchor="middle" fill="#ff96b4" font-size="18">👧</text>
+        </g>
+        <g transform="translate(200,110)">
+          <text x="0" y="0" text-anchor="middle" fill="#ff6b9d" font-size="28" filter="url(#glow)">❤
+            <animateTransform attributeName="transform" type="scale" values="1;1.2;1" dur="1.5s" repeatCount="indefinite" additive="sum"/>
+          </text>
+        </g>
+      </svg>
+      <div class="map-distance">~1 400 км между нами</div>
+      <div class="map-cities">
+        <div class="city"><span class="city-icon">👦</span><span>Арзамас</span></div>
+        <div class="map-heart">❤</div>
+        <div class="city"><span class="city-icon">👧</span><span>Екатеринбург</span></div>
+      </div>
+      <svg class="love-loop-svg" viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="loopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b9d"/><stop offset="50%" stop-color="#ffd700"/><stop offset="100%" stop-color="#ff9666"/>
+          </linearGradient>
+          <filter id="loopGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M 30 60 C 30 20, 150 20, 150 60 C 150 100, 270 100, 270 60" stroke="url(#loopGrad)" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#loopGlow)">
+          <animate attributeName="stroke-dasharray" from="0 1000" to="1000 0" dur="3s" repeatCount="indefinite"/>
+        </path>
+        <text x="150" y="60" text-anchor="middle" fill="#ffc8d8" font-size="20" font-family="Georgia,serif">∞</text>
+        <text x="150" y="105" text-anchor="middle" fill="#ff96b4" font-size="13" font-family="Georgia,serif" font-style="italic">любовная петля</text>
+      </svg>
+      <div class="map-subtext">Расстояние - это не преграда.<br>Это просто повод сильнее хотеть увидеться.</div>
+    </div>
+  </section>
+
+  <!-- ИСТОРИЯ -->
+  <section class="reveal">
+    <h2 class="section-title">Наша история</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">День 1</div>
+        <div class="timeline-title">Начало</div>
+        <div class="timeline-text">День, когда всё завертелось. Я тогда ещё не знал, что это станет самым важным днём в моей жизни.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Первые дни</div>
+        <div class="timeline-title">Узнавали друг друга</div>
+        <div class="timeline-text">Бесконечные переписки, шутки, волнение. Каждое твоё сообщение было как маленькое событие.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Месяцы вместе</div>
+        <div class="timeline-title">Стали ближе</div>
+        <div class="timeline-text">Понял, что это не просто симпатия. Это что-то настоящее. И я не ошибся.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Сегодня</div>
+        <div class="timeline-title">261 день</div>
+        <div class="timeline-text">И каждый день я убеждаюсь, что всё правильно. Ты - моя, и это самое лучшее, что со мной случилось.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОЖЕЛАНИЯ -->
+  <section class="reveal">
+    <h2 class="section-title">Мои пожелания</h2>
+    <div class="wishes">
+      <div class="wish-card"><span class="emoji">✨</span><h3>Счастья</h3><p>Чтобы у тебя всё было хорошо. Не идеально, а именно хорошо - по-настоящему. Чтобы утром хотелось вставать, а вечером было спокойно.</p></div>
+      <div class="wish-card"><span class="emoji">💕</span><h3>Тепла</h3><p>Чтобы рядом были люди, которые тебя ценят. И я в их числе, если что.</p></div>
+      <div class="wish-card"><span class="emoji">🌟</span><h3>Мечты</h3><p>Чтобы всё, о чём ты думаешь перед сном, сбылось. Ты заслуживаешь.</p></div>
+      <div class="wish-card"><span class="emoji">🥂</span><h3>Здоровья</h3><p>Самое главное. Береги себя, ладно? Ты мне нужна здоровая и счастливая.</p></div>
+      <div class="wish-card"><span class="emoji">🌸</span><h3>Красоты</h3><p>Ты красивая, даже когда сама так не думаешь. Пусть почаще видишь это в зеркале.</p></div>
+      <div class="wish-card"><span class="emoji">🎁</span><h3>Сюрпризов</h3><p>Приятных и неожиданных. Пусть жизнь иногда подкидывает что-то хорошее просто так.</p></div>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="finale reveal">
+    <span class="cake">🎂</span>
+    <h2>С Днём рождения, Настя!</h2>
+    <p>Ты - самое лучшее, что у меня есть.</p>
+    <p>Спасибо, что ты вообще есть. Серьёзно.</p>
+    <button class="again-btn" id="againBtn">Запустить сердечки 💖</button>
+  </section>
+
+</div>
+
+<div class="secret" id="secret">
+  <div class="secret-content">
+    <span class="emoji-big">💍</span>
+    <h3>Ты нашла секрет!</h3>
+    <p>Раз ты кликнула сердце 10 раз, значит, ты очень внимательная и любопытная. Я в тебе это и люблю, если честно.</p>
+    <p>Знай: этот сайт - только маленькая часть того, что я хочу тебе сказать. Самое главное я скажу лично, когда увидимся.</p>
+    <p>С днём рождения, Брусника ❤</p>
+    <button class="secret-close" id="secretClose">Закрыть</button>
+  </div>
+</div>
+
+<script>
+const DAYS_TOGETHER = 261;
+
+/* ==== МАГАЗИН ПРИЯТНОСТЕЙ (накопительная система) ==== */
+const SHOP_ITEMS = [
+  { id: 1, price: 10,  emoji: "💌", text: "Ты самая красивая. И это не просто слова - я правда так думаю. Когда ты улыбаешься, у меня внутри всё переворачивается." },
+  { id: 2, price: 20,  emoji: "🌹", text: "Спасибо, что ты есть. Серьёзно. Без тебя мои дни были бы намного скучнее и преснее." },
+  { id: 3, price: 35,  emoji: "✨", text: "Ты делаешь этот мир лучше просто тем, что в нём есть. Это не преувеличение, это факт." },
+  { id: 4, price: 50,  emoji: "💕", text: "Я люблю с тобой разговаривать. Даже о всякой ерунде. Мне просто нравится твой голос и то, как ты думаешь." },
+  { id: 5, price: 70,  emoji: "🌟", text: "Ты очень сильная. Может, ты сама этого не замечаешь, но со стороны видно. И я тобой восхищаюсь." },
+  { id: 6, price: 95,  emoji: "❤️", text: "Я хочу, чтобы ты знала: что бы ни случилось, я рядом. Даже на расстоянии. Всегда." },
+  { id: 7, price: 125, emoji: "💖", text: "Ты - моя. И я твой. Это самое лучшее, что со мной когда-либо случалось. И я не шучу." },
+  { id: 8, price: 160, emoji: "💍", text: "Я очень жду нашей встречи. Прям вот очень. Каждый день думаю о том, как это будет. И это будет охуенно." },
+];
+
+/* ==== ФОНОВЫЕ СЕРДЕЧКИ ==== */
+const heartsBg = document.getElementById('heartsBg');
+const heartEmojis = ['💗','💕','💖','❤️','💘','💝'];
+function createFloatingHeart(){
+  const h = document.createElement('div');
+  h.className = 'heart-float';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.left = Math.random()*100+'%';
+  h.style.fontSize = (14+Math.random()*20)+'px';
+  h.style.animationDuration = (8+Math.random()*8)+'s';
+  h.style.animationDelay = Math.random()*2+'s';
+  heartsBg.appendChild(h);
+  setTimeout(() => h.remove(), 18000);
+}
+setInterval(createFloatingHeart, 800);
+for(let i=0;i<5;i++) setTimeout(createFloatingHeart, i*300);
+
+/* ==== СЛЕД ОТ КУРСОРА ==== */
+const trailEmojis = ['❤','💕','💗','💖'];
+let lastTrail = 0;
+function createTrail(x, y){
+  const now = Date.now();
+  if(now - lastTrail < 60) return;
+  lastTrail = now;
+  const h = document.createElement('div');
+  h.className = 'trail-heart';
+  h.textContent = trailEmojis[Math.floor(Math.random()*trailEmojis.length)];
+  h.style.left = x+'px'; h.style.top = y+'px';
+  h.style.fontSize = (10+Math.random()*10)+'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 1100);
+}
+document.addEventListener('mousemove', e => createTrail(e.clientX, e.clientY));
+document.addEventListener('touchmove', e => {
+  const t = e.touches[0];
+  if(t) createTrail(t.clientX, t.clientY);
+}, {passive:true});
+
+/* ==== ПРОГРЕСС-БАР ==== */
+const progressFill = document.getElementById('progressFill');
+const progressLabel = document.getElementById('progressLabel');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = Math.min(100, (window.scrollY / h) * 100);
+  progressFill.style.width = p + '%';
+  progressLabel.textContent = Math.round(p) + '% любви пройдено';
+});
+
+/* ==== СЕРДЕЧКИ (копятся, не списываются) ==== */
+let hearts = 0;
+let unlockedItems = [];
+const loveCounterEl = document.getElementById('loveCounter');
+const loveValueEl = document.getElementById('loveValue');
+const shopStatus = document.getElementById('shopStatus');
+const shopGrid = document.getElementById('shopGrid');
+
+try {
+  const savedHearts = localStorage.getItem('nastya_hearts');
+  if(savedHearts) hearts = parseInt(savedHearts) || 0;
+  const savedUnlocked = localStorage.getItem('nastya_unlocked');
+  if(savedUnlocked) unlockedItems = JSON.parse(savedUnlocked) || [];
+} catch(e) {}
+
+function addHearts(n=1){
+  hearts += n;
+  updateHeartsUI();
+  loveCounterEl.classList.add('pulse');
+  setTimeout(() => loveCounterEl.classList.remove('pulse'), 300);
+}
+
+function updateHeartsUI(){
+  loveValueEl.textContent = hearts;
+
+  let changed = false;
+  SHOP_ITEMS.forEach(item => {
+    if(hearts >= item.price && !unlockedItems.includes(item.id)){
+      unlockedItems.push(item.id);
+      changed = true;
+    }
+  });
+
+  if(changed){
+    renderShop();
+    burstConfetti(25);
+    playSuccessSound();
+    if(shopStatus){
+      shopStatus.textContent = '✨ Открылось новое тёплое слово!';
+      shopStatus.style.color = '#ffd700';
+    }
+  } else if(shopStatus) {
+    updateShopStatus();
+  }
+
+  try {
+    localStorage.setItem('nastya_hearts', hearts);
+    localStorage.setItem('nastya_unlocked', JSON.stringify(unlockedItems));
+  } catch(e) {}
+}
+
+/* ==== БОЛЬШОЕ СЕРДЦЕ ==== */
+const bigHeart = document.getElementById('bigHeart');
+const heartHint = document.getElementById('heartHint');
+let heartClicks = 0;
+bigHeart.addEventListener('click', () => {
+  heartClicks++;
+  addHearts(1);
+  bigHeart.style.animation = 'none';
+  bigHeart.offsetHeight;
+  bigHeart.style.animation = 'heartbeat 1.5s ease-in-out infinite';
+  if(heartClicks === 10){
+    burstConfetti(100);
+    heartHint.textContent = '❤ спасибо... ❤';
+    setTimeout(() => document.getElementById('secret').classList.add('show'), 500);
+  } else if(heartClicks > 1){
+    heartHint.textContent = 'ещё разок... (' + heartClicks + '/10)';
+  }
+});
+
+document.getElementById('secretClose').addEventListener('click', () => {
+  document.getElementById('secret').classList.remove('show');
+});
+
+/* ==== ОТКРЫТИЕ САЙТА ==== */
+const hero = document.getElementById('hero');
+const content = document.getElementById('content');
+document.getElementById('openBtn').addEventListener('click', () => {
+  hero.style.transition = 'opacity .6s, transform .6s';
+  hero.style.opacity = '0';
+  hero.style.transform = 'scale(0.9)';
+  setTimeout(() => {
+    hero.style.display = 'none';
+    content.classList.add('show');
+    window.scrollTo(0, 0);
+    animateCounters();
+    burstConfetti(30);
+    setTimeout(setupDots, 100);
+    renderShop();
+    updateHeartsUI();
+  }, 500);
+});
+
+/* ==== СЧЁТЧИКИ ==== */
+function animateCounters(){
+  let d = 0;
+  const daysEl = document.getElementById('daysCounter');
+  const daysInt = setInterval(() => {
+    d += Math.ceil((DAYS_TOGETHER - d) / 12);
+    if(d >= DAYS_TOGETHER){ d = DAYS_TOGETHER; clearInterval(daysInt); }
+    daysEl.textContent = d;
+  }, 40);
+  const hours = DAYS_TOGETHER * 24;
+  let h = 0;
+  const hoursEl = document.getElementById('hoursCounter');
+  const hoursInt = setInterval(() => {
+    h += Math.ceil((hours - h) / 15);
+    if(h >= hours){ h = hours; clearInterval(hoursInt); }
+    hoursEl.textContent = h.toLocaleString('ru-RU');
+  }, 40);
+  const minutes = hours * 60;
+  let m = 0;
+  const minutesEl = document.getElementById('minutesCounter');
+  const minutesInt = setInterval(() => {
+    m += Math.ceil((minutes - m) / 20);
+    if(m >= minutes){ m = minutes; clearInterval(minutesInt); }
+    minutesEl.textContent = m.toLocaleString('ru-RU');
+  }, 40);
+  const beats = minutes * 70;
+  let b = 0;
+  const beatsEl = document.getElementById('heartbeatsCounter');
+  const beatsInt = setInterval(() => {
+    b += Math.ceil((beats - b) / 25);
+    if(b >= beats){ b = beats; clearInterval(beatsInt); }
+    beatsEl.textContent = b.toLocaleString('ru-RU');
+  }, 40);
+}
+
+/* ==== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ==== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      addHearts(1);
+    }
+  });
+}, {threshold: 0.15});
+
+/* ==== КОНФЕТТИ ==== */
+function burstConfetti(count=40){
+  const emojis = ['💖','💕','✨','🎉','💗','🌟','🎊','❤️'];
+  for(let i=0;i<count;i++){
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      c.style.left = Math.random()*100+'%';
+      c.style.fontSize = (18+Math.random()*20)+'px';
+      c.style.animationDuration = (2.5+Math.random()*2)+'s';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }, i*50);
+  }
+}
+
+document.getElementById('againBtn').addEventListener('click', () => {
+  burstConfetti(60);
+  addHearts(3);
+});
+
+/* ==== ТОЧКИ-НАВИГАЦИЯ ==== */
+function setupDots(){
+  const sections = document.querySelectorAll('section, .hero');
+  const dotsNav = document.getElementById('dotsNav');
+  dotsNav.innerHTML = '';
+  const dots = [];
+  sections.forEach((s, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', 'Раздел ' + (i+1));
+    dot.addEventListener('click', () => {
+      s.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    dotsNav.appendChild(dot);
+    dots.push(dot);
+    const dotObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          dots.forEach(d => d.classList.remove('active'));
+          dot.classList.add('active');
+        }
+      });
+    }, {threshold: 0.5});
+    dotObs.observe(s);
+  });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+/* ==== ПАРАЛЛАКС ==== */
+let scrollY = 0;
+window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+setInterval(() => {
+  document.querySelectorAll('.heart-float').forEach(h => {
+    const speed = 0.5 + (parseInt(h.style.fontSize) || 20) / 60;
+    h.style.transform = `translateY(${-scrollY * speed * 0.1}px)`;
+  });
+}, 100);
+
+/* ==== МИНИ-ИГРА ==== */
+const gameArena = document.getElementById('gameArena');
+const gameScoreEl = document.getElementById('gameScore');
+const gameTimeEl = document.getElementById('gameTime');
+const gameStartBtn = document.getElementById('gameStartBtn');
+const gameMsgEl = document.getElementById('gameMsg');
+const gameHintEl = document.getElementById('gameHint');
+
+let gameActive = false;
+let gameScore = 0;
+let gameTimer = 20;
+let gameInterval = null;
+let gameSpawnInterval = null;
+
+function startGame(){
+  if(gameActive) return;
+  gameActive = true;
+  gameScore = 0;
+  gameTimer = 20;
+  gameScoreEl.textContent = '0';
+  gameTimeEl.textContent = '20';
+  gameMsgEl.textContent = '';
+  gameHintEl.style.display = 'none';
+  gameStartBtn.style.display = 'none';
+  gameArena.querySelectorAll('.game-heart, .game-win').forEach(h => h.remove());
+
+  gameInterval = setInterval(() => {
+    gameTimer--;
+    gameTimeEl.textContent = gameTimer;
+    if(gameTimer <= 0) endGame();
+  }, 1000);
+
+  spawnHeart();
+  gameSpawnInterval = setInterval(spawnHeart, 500);
+}
+
+function spawnHeart(){
+  if(!gameActive) return;
+  const arenaRect = gameArena.getBoundingClientRect();
+  const size = 34;
+  const maxX = arenaRect.width - size - 10;
+  const maxY = arenaRect.height - size - 10;
+  const x = 10 + Math.random() * maxX;
+  const y = 10 + Math.random() * maxY;
+
+  const emojis = ['💗','💕','💖','❤️','💘','💝'];
+  const heart = document.createElement('div');
+  heart.className = 'game-heart';
+  heart.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  heart.style.left = x + 'px';
+  heart.style.top = y + 'px';
+
+  let caught = false;
+  const catchHandler = (e) => {
+    if(caught || !gameActive) return;
+    caught = true;
+    e.stopPropagation();
+    gameScore++;
+    gameScoreEl.textContent = gameScore;
+    heart.style.transform = 'scale(1.5)';
+    heart.style.opacity = '0.5';
+    setTimeout(() => heart.remove(), 150);
+    if(Math.random() < 0.15){
+      gameScore += 2;
+      gameScoreEl.textContent = gameScore;
+    }
+  };
+
+  heart.addEventListener('click', catchHandler);
+  heart.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    catchHandler(e);
+  }, {passive:false});
+
+  gameArena.appendChild(heart);
+
+  setTimeout(() => {
+    if(heart.parentNode && !caught) heart.remove();
+  }, 2500);
+}
+
+function endGame(){
+  gameActive = false;
+  clearInterval(gameInterval);
+  clearInterval(gameSpawnInterval);
+  gameArena.querySelectorAll('.game-heart').forEach(h => h.remove());
+
+  addHearts(gameScore);
+
+  const win = document.createElement('div');
+  win.className = 'game-win';
+  let msg = '';
+  let emoji = '💗';
+  if(gameScore >= 30){
+    msg = `Ничего себе! ${gameScore} сердечек! Ты явно в ударе 😍`;
+    emoji = '💖';
+    burstConfetti(50);
+  } else if(gameScore >= 20){
+    msg = `${gameScore} сердечек! Отличный результат! 🔥`;
+    emoji = '💕';
+  } else if(gameScore >= 10){
+    msg = `${gameScore} сердечек. Неплохо! 😊`;
+    emoji = '💗';
+  } else {
+    msg = `${gameScore} сердечек... Ну ничего, попробуй ещё! 😉`;
+    emoji = '❤';
+  }
+  win.innerHTML = `<div class="big-emoji">${emoji}</div><div>${msg}</div>
+    <div class="reward">+${gameScore} 💗 в копилку!</div>`;
+  gameArena.appendChild(win);
+
+  gameMsgEl.textContent = `Твой рекорд: ${gameScore} сердечек. Копи их - приятности открываются сами!`;
+  gameStartBtn.style.display = 'inline-block';
+  gameStartBtn.textContent = 'Играть снова';
+}
+
+gameStartBtn.addEventListener('click', startGame);
+
+/* ==== МАГАЗИН ПРИЯТНОСТЕЙ ==== */
+function renderShop(){
+  shopGrid.innerHTML = '';
+  SHOP_ITEMS.forEach(item => {
+    const unlocked = unlockedItems.includes(item.id) || hearts >= item.price;
+    if(unlocked && !unlockedItems.includes(item.id)){
+      unlockedItems.push(item.id);
+    }
+    const card = document.createElement('div');
+    card.className = 'shop-item' + (unlocked ? ' unlocked' : '');
+    card.dataset.id = item.id;
+
+    const inner = document.createElement('div');
+    inner.className = 'content-inner';
+    inner.innerHTML = `
+      <span class="content-emoji">${unlocked ? item.emoji : '💭'}</span>
+      <div class="content-text">${unlocked ? item.text : 'Тут спрятано что-то приятное...'}</div>
+    `;
+    card.appendChild(inner);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'locked-overlay';
+    overlay.innerHTML = `
+      <div class="lock-icon">🔒</div>
+      <div class="price-tag"><span class="heart">❤</span> нужно ${item.price}</div>
+    `;
+    card.appendChild(overlay);
+
+    const badge = document.createElement('div');
+    badge.className = 'unlocked-badge';
+    badge.textContent = '✓ Открыто';
+    card.appendChild(badge);
+
+    card.addEventListener('click', () => handleItemClick(item, card));
+    shopGrid.appendChild(card);
+  });
+
+  updateShopStatus();
+}
+
+function handleItemClick(item, card){
+  const unlocked = unlockedItems.includes(item.id) || hearts >= item.price;
+  if(unlocked){
+    card.style.transform = 'scale(1.03)';
+    setTimeout(() => card.style.transform = '', 250);
+    return;
+  }
+  const need = item.price - hearts;
+  shopStatus.textContent = `Не хватает ${need} ❤ - поймай ещё сердечек в игре выше!`;
+  shopStatus.style.color = '#ff6b9d';
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.transform = 'translateX(-5px)';
+  setTimeout(() => card.style.transform = 'translateX(5px)', 50);
+  setTimeout(() => card.style.transform = 'translateX(-5px)', 100);
+  setTimeout(() => card.style.transform = 'translateX(0)', 150);
+}
+
+function updateShopStatus(){
+  if(!shopStatus) return;
+  const total = SHOP_ITEMS.length;
+  const unlockedCount = unlockedItems.length;
+  const maxPrice = SHOP_ITEMS[SHOP_ITEMS.length - 1].price;
+
+  if(unlockedCount === total){
+    shopStatus.innerHTML = `🎉 Ты открыла все приятности! Поздравляю!<br>Ты накопила ${hearts} ❤`;
+    shopStatus.style.color = '#ffd700';
+  } else {
+    const nextItem = SHOP_ITEMS.find(i => !unlockedItems.includes(i.id));
+    const need = nextItem ? (nextItem.price - hearts) : 0;
+    shopStatus.innerHTML = `Открыто ${unlockedCount} из ${total} · Накоплено ${hearts} ❤<br>До следующей приятности: ${need > 0 ? need : 0} ❤`;
+    shopStatus.style.color = 'var(--pink-soft)';
+  }
+}
+
+function playSuccessSound(){
+  try {
+    if(typeof AudioContext !== 'undefined'){
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523, 659, 784, 1047];
+      notes.forEach((f, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = f;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.08, ctx.currentTime + i*0.1);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i*0.1 + 0.3);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(ctx.currentTime + i*0.1);
+        osc.stop(ctx.currentTime + i*0.1 + 0.3);
+      });
+    }
+  } catch(e) {}
+}
+</script>
+
+</body>
+</html>
